@@ -18,5 +18,8 @@ Para a inspeção desse princípio, a ferramenta apresenta a quantidade de eleme
 * Elemento de cancelar ação: reconhecido pelo atributo `uxi-cancel-action`;
 * Elemento que permite ao usuário realizar uma ação irreversível: `uxi-permanent-action`.
 
+### Prevenção de erros
+Para realizar a inspeção de acordo com esse princípio, a ferramenta conta os elementos HTML com que possuem o atributo `uxi-alert`. É esperado que o elemento com esse atributo possua uma mensagem de alerta para o usuário, para tentar evitar que um erro seja cometido ao utilizar a funcionalidade.
+
 ### Flexibilidade e eficiência do uso
 Para realizar a inspeção de acordo com esse princípio, a ferramenta procura ver quais são os possíveis caminhos para que o usuário possa realizar a ação principal da funcionalidade, e quantos passos são necessários para finalizar cada um deles. Para fazer esses cálculos a extensão se baseia na busca pelos elementos que possuem o atributo `uxi-path`. Para calcular quantos caminhos a funcionalidade tem, a ferramenta analisa o valor atribuído ao atributo, sendo que cada caminho pode ser representado por um número e cada elemento pode fazer parte de mais de um caminho. Por exemplo: `<button uxi-path="1"></button>` esse botão faz parte do caminho 1, ou `<button uxi-path="1, 2"></button>` esse botão faz parte do caminho 1 e 2. E para calcular quantos passos são necessários para se finalizar cada caminho a extensão conta quantos elementos de cada caminho estão presentes na funcionalidade. Dessa forma, cada elemento que possui o atributo `uxi-path` faz parte de um, ou mais, caminhos e representa um passo deles.
