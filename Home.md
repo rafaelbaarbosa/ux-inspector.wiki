@@ -5,7 +5,7 @@ O UX-Inspector é uma extensão do Google Chrome para fazer uma inspeção autom
 O UX-Inspector analisa cada funcionalidade da página buscando pelo atributo `uxi-func`, de forma que todo o código dentro dos elementos com o atributo é inspecionado. Logo, a extensão espera que cada funcionalidade da página esteja envelopada por um elemento com o atributo HTML em questão.
 
 Por exemplo:
-```
+```html
 <section uxi-func="salvarDados">
   ...
 </section>
