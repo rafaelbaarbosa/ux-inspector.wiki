@@ -18,7 +18,7 @@ Por exemplo:
 Para realizar a inspeção de acordo com esse princípio, a ferramenta conta os elementos HTML com que possuem o atributo `uxi-help`, e os links que possuem o atributo `rel="help"`. É esperado que o elemento com `uxi-help` possua uma mensagem de ajuda para o usuário que utilizará a funcionalidade, ou que o link levará o usuário para uma página que o ajude a encontrar a informação necessária.
 
 Por exemplo:
-```
+```html
 <span uxi-help>Mensagem de ajuda!</span>
 
 <a href="google.com" rel="help">saiba mais!</a>
@@ -30,7 +30,7 @@ Por exemplo:
 Para esse princípio, a extensão busca por elementos que possuam uma mensagem de erro para o usuário caso ele comenta algum, e também busca por elementos que permitam que o usuário se recupere de algum erro cometido, por exemplo um botão de desfazer ação. É esperado que para a primeira busca os elementos possuam o atributo `uxi-error`, e para a segunda busca o atributo `uxi-undo-error`.
 
 Por exemplo:
-```
+```html
 <span uxi-error>Preencha todos os campos do cadastro antes de submeter o formulário.</span>
 
 <button uxi-undo-error>Desfazer ação</button>
@@ -46,7 +46,7 @@ Para a inspeção desse princípio, a ferramenta apresenta a quantidade de eleme
 * Elemento que permite ao usuário realizar uma ação irreversível: `uxi-permanent-action`.
 
 Por exemplo:
-```
+```html
 <span uxi-state>Carregando...</span>
 
 <span uxi-feedback>Formulário enviado!</span>
@@ -66,7 +66,7 @@ Por exemplo:
 Para realizar a inspeção de acordo com esse princípio, a ferramenta conta os elementos HTML com que possuem o atributo `uxi-alert`. É esperado que o elemento com esse atributo possua uma mensagem de alerta para o usuário, para tentar evitar que um erro seja cometido ao utilizar a funcionalidade.
 
 Por exemplo:
-```
+```html
 <span uxi-alert>Cuidado! Essa ação é irreversível!</span>
 ```
 
@@ -76,7 +76,7 @@ Por exemplo:
 Para realizar a inspeção de acordo com esse princípio, a ferramenta procura ver quais são os possíveis caminhos para que o usuário possa realizar a ação principal da funcionalidade, e quantos passos são necessários para finalizar cada um deles. Para fazer esses cálculos a extensão se baseia na busca pelos elementos que possuem o atributo `uxi-path`. Para calcular quantos caminhos a funcionalidade tem, a ferramenta analisa o valor atribuído ao atributo, sendo que cada caminho pode ser representado por um número e cada elemento pode fazer parte de mais de um caminho. E para calcular quantos passos são necessários para se finalizar cada caminho a extensão conta quantos elementos de cada caminho estão presentes na funcionalidade. Dessa forma, cada elemento que possui o atributo `uxi-path` faz parte de um, ou mais, caminhos e representa um passo deles.
 
 Por exemplo:
-```
+```html
 <section uxi-func="cadastro">
   ...
   <button uxi-primary-action uxi-path="1">Realizar passo número 1</button>
