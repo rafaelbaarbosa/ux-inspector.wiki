@@ -45,7 +45,7 @@ Por exemplo:
 ### Visibilidade do estado do sistema
 **Descrição:** informar ao usuário o status de sua posição dentro do sistema.
 
-Para a inspeção desse princípio, a ferramenta apresenta a quantidade de elementos responsáveis pela visibilidade do estado do sistema, a quantidade de elementos responsáveis por apresentar _feedback_ ao usuário e, também, apresenta a quantidade de elementos de ação presentes na funcionalidade. Os elementos que representam a visibilidade de estado do sistema são identificados pelo atributo `uxi-state`. Já os elementos que apresentam _feedback_ são detectados pelo atributo `uxi-feedback`. Por fim, os elementos de ação são divididos em 4:
+**Inspeção utilizando os atributos propostos:** A ferramenta apresenta a quantidade de elementos responsáveis pela visibilidade do estado do sistema, a quantidade de elementos responsáveis por apresentar _feedback_ ao usuário e, também, apresenta a quantidade de elementos de ação presentes na funcionalidade. Os elementos que representam a visibilidade de estado do sistema são identificados pelo atributo `uxi-state`. Já os elementos que apresentam _feedback_ são detectados pelo atributo `uxi-feedback`. Por fim, os elementos de ação são divididos em 4:
 * Elemento para finalizar tarefa principal: reconhecido pelo atributo `uxi-finishing-action`;
 * Elemento de ação primária: reconhecido pelo atributo `uxi-primary-action`;
 * Elemento de cancelar ação: reconhecido pelo atributo `uxi-cancel-action`;
@@ -65,6 +65,8 @@ Por exemplo:
 
 <button uxi-permanent-action>Apagar conta</button>
 ```
+
+**Inspeção utilizando HTML puro:** A ferramenta busca pelo elemento `title` na página, pois apresentar um título na aba da página em questão é importante para informar ao usuário em que posição do sistema ele está.
 
 ### Prevenção de erros
 **Descrição:** evitar que o usuário cometa algum erro, seja ele por um deslize ou por um engano ao não entender corretamente alguma funcionalidade.
