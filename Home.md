@@ -33,7 +33,7 @@ Por exemplo:
 ### Encontrar e se recuperar de erros
 **Descrição:** permitir que um usuário consiga perceber que cometeu um erro e que ele consiga repará-lo.
 
-Para esse princípio, a extensão busca por elementos que possuam uma mensagem de erro para o usuário caso ele comenta algum, e também busca por elementos que permitam que o usuário se recupere de algum erro cometido, por exemplo um botão de desfazer ação. É esperado que para a primeira busca os elementos possuam o atributo `uxi-error`, e para a segunda busca o atributo `uxi-undo-error`.
+**Inspeção utilizando os atributos propostos:** A extensão busca por elementos que possuam uma mensagem de erro para o usuário caso ele comenta algum, e também busca por elementos que permitam que o usuário se recupere de algum erro cometido, por exemplo um botão de desfazer ação. É esperado que para a primeira busca os elementos possuam o atributo `uxi-error`, e para a segunda busca o atributo `uxi-undo-error`.
 
 Por exemplo:
 ```html
@@ -41,6 +41,8 @@ Por exemplo:
 
 <button uxi-undo-error>Desfazer ação</button>
 ```
+
+**Inspeção utilizando HTML puro:** Para esse princípio a ferramenta apenas realiza a inspeção de acordo com os atributos propostos.
 
 ### Visibilidade do estado do sistema
 **Descrição:** informar ao usuário o status de sua posição dentro do sistema.
@@ -71,12 +73,17 @@ Por exemplo:
 ### Prevenção de erros
 **Descrição:** evitar que o usuário cometa algum erro, seja ele por um deslize ou por um engano ao não entender corretamente alguma funcionalidade.
 
-Para realizar a inspeção de acordo com esse princípio, a ferramenta conta os elementos HTML com que possuem o atributo `uxi-alert`. É esperado que o elemento com esse atributo possua uma mensagem de alerta para o usuário, para tentar evitar que um erro seja cometido ao utilizar a funcionalidade.
+**Inspeção utilizando os atributos propostos:** A ferramenta conta os elementos HTML com que possuem o atributo `uxi-alert`. É esperado que o elemento com esse atributo possua uma mensagem de alerta para o usuário, para tentar evitar que um erro seja cometido ao utilizar a funcionalidade.
 
 Por exemplo:
 ```html
 <span uxi-alert>Cuidado! Essa ação é irreversível!</span>
 ```
+
+**Inspeção utilizando HTML puro:** A ferramenta busca situações em que, se o HTML for usado de forma correta, erros podem ser evitados. As situações que a extensão busca são:
+* `Inputs` sem o atributo `type` com um valor atribuído, pois nesse caso não seria possível evitar que o usuário preencha um `input` com um valor indesejado, por exemplo, preencher um campo "Data" com um texto.
+* Formulários que não possuem um elemento com o atributo `type="submit"`, pois nesse caso não seria possível para o usuário enviar o formulário preenchido.
+* Formulários que possuem nenhum `input` com o atributo `required`, pois nesse caso seria possível enviar um formulário sem nenhum campo preenchido.
 
 ### Flexibilidade e eficiência do uso
 **Descrição:** permitir que usuários leigos consigam executar uma ação com eficiência e que usuários com um maior conhecimento do sistema consigam utilizá-lo de forma mais eficiente e ágil.
