@@ -110,4 +110,8 @@ Essa funcionalidade possui 2 caminhos de 2 passos para ser finalizada.
 
 **Descrição liberdade de controle fácil para o usuário:** permitir que o usuário possa desfazer ou refazer alguma ação dentro do sistema, sem nunca impedir que ele execute uma tarefa que ele deseje.
 
-Para a inspeção desses princípios não foi necessário propor novos atributos HTML.
+**Inspeção utilizando os atributos propostos:** Para a inspeção desses princípios não foram propostos novos atributos HTML.
+
+**Inspeção utilizando HTML puro:** A ferramenta busca por elementos HTML usados corretamente que influenciam na qualidade da funcionalidade de acordo com esses dois princípios da seguinte maneira:
+* Busca por elementos interativos `(audio, img, input, menu, object, video, a, button, details, embed, iframe, label, select, textarea)` que não estão utilizando o atributo `tabindex`, ele indica em que posição sequencial do teclado, feita pela tecla `Tab`, o elemento está, e, além disso, se ele pode (ou não) receber esse foco de entrada. Elementos interativos devem utilizar esse atributo para não prejudicar a acessibilidade da funcionalidade.
+* Busca por links quebrados, ou seja, que levam para uma página que não existe, pois nesse caso a interação e a liberdade do usuário na funcionalidade é prejudicada.
