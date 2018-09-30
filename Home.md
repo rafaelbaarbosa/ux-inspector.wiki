@@ -88,18 +88,22 @@ Por exemplo:
 ### Flexibilidade e eficiência do uso
 **Descrição:** permitir que usuários leigos consigam executar uma ação com eficiência e que usuários com um maior conhecimento do sistema consigam utilizá-lo de forma mais eficiente e ágil.
 
-Para realizar a inspeção de acordo com esse princípio, a ferramenta procura ver quais são os possíveis caminhos para que o usuário possa realizar a ação principal da funcionalidade, e quantos passos são necessários para finalizar cada um deles. Para fazer esses cálculos a extensão se baseia na busca pelos elementos que possuem o atributo `uxi-path`. Para calcular quantos caminhos a funcionalidade tem, a ferramenta analisa o valor atribuído ao atributo, sendo que cada caminho pode ser representado por um número e cada elemento pode fazer parte de mais de um caminho. E para calcular quantos passos são necessários para se finalizar cada caminho a extensão conta quantos elementos de cada caminho estão presentes na funcionalidade. Dessa forma, cada elemento que possui o atributo `uxi-path` faz parte de um, ou mais, caminhos e representa um passo deles.
+**Inspeção utilizando os atributos propostos:** A ferramenta procura ver quais são os possíveis caminhos para que o usuário possa realizar a ação principal da funcionalidade, e quantos passos são necessários para finalizar cada um deles. Para fazer esses cálculos a extensão se baseia na busca pelos elementos que possuem o atributo `uxi-path`. Para calcular quantos caminhos a funcionalidade tem, a ferramenta analisa o valor atribuído ao atributo, sendo que cada caminho pode ser representado por um número e cada elemento pode fazer parte de mais de um caminho. E para calcular quantos passos são necessários para se finalizar cada caminho a extensão conta quantos elementos de cada caminho estão presentes na funcionalidade. Dessa forma, cada elemento que possui o atributo `uxi-path` faz parte de um, ou mais, caminhos e representa um passo deles.
 
 Por exemplo:
 ```html
 <section uxi-func="cadastro">
   ...
   <button uxi-primary-action uxi-path="1">Realizar passo número 1</button>
+  ...
   <button uxi-primary-action uxi-path="2">Realizar passo número 1</button>
+  ...
   <button uxi-finishing-action uxi-path="1, 2">Finalizar ação</button>
 </section>
 ```
 Essa funcionalidade possui 2 caminhos de 2 passos para ser finalizada.
+
+**Inspeção utilizando HTML puro:** Para esse princípio a ferramenta apenas realiza a inspeção de acordo com os atributos propostos.
 
 ### Consistência e padronização | Liberdade de controle fácil para o usuário
 **Descrição consistência e padronização:** manter a consistência visual e de interação e seguir os mesmos padrões em diferentes contextos.
