@@ -15,7 +15,7 @@ Por exemplo:
 ### Ajuda e documentação
 **Descrição:** manter ao alcance do usuário itens de auxílio para a compreensão de funcionalidades.
 
-Para realizar a inspeção de acordo com esse princípio, a ferramenta conta os elementos HTML com que possuem o atributo `uxi-help`, e os links que possuem o atributo `rel="help"`. É esperado que o elemento com `uxi-help` possua uma mensagem de ajuda para o usuário que utilizará a funcionalidade, ou que o link levará o usuário para uma página que o ajude a encontrar a informação necessária.
+**Inspeção utilizando os atributos propostos:** A ferramenta busca os elementos HTML com que possuem o atributo `uxi-help`, os links que possuem o atributo `rel="help"`, e os considera como mensagens de ajuda. É esperado que o elemento com `uxi-help` possua instruções de auxílio para o usuário que utilizará a funcionalidade, ou que o link levará o usuário para uma página que o ajude a encontrar a informação necessária.
 
 Por exemplo:
 ```html
@@ -23,6 +23,12 @@ Por exemplo:
 
 <a href="google.com" rel="help">saiba mais!</a>
 ```
+
+**Inspeção utilizando HTML puro:** A ferramenta busca por elementos HTML que podem auxiliar o usuário no compreendimento da funcionalidade, ou por elementos que não estão sendo utilizados corretamente de forma que possa prejudicar esse entendimento da seguinte forma:
+* Verifica a existência de algum elemento `nav` na funcionalidade, pois esse elemento deve ser usado para auxiliar na navegação do usuário;
+* Busca por `inputs` sem `placeholder`, pois prejudica o entendimento do `input`;
+* Busca por `inputs` sem `label`, pois prejudica o entendimento do `input`;
+* Busca por imagens sem texto alternativo, pois prejudica a acessibilidade da funcionalidade.
 
 ### Encontrar e se recuperar de erros
 **Descrição:** permitir que um usuário consiga perceber que cometeu um erro e que ele consiga repará-lo.
