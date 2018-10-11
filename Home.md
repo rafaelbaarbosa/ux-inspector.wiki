@@ -1,5 +1,9 @@
 # Bem vindx à wiki do UX-Inspector!
-O UX-Inspector é uma extensão do Google Chrome para fazer uma inspeção automática no código HTML de uma página Web. A inspeção é feita principalmente com base nos princípios de usabilidade de Nielsen, de forma que o relatório gerado é dividido de acordo com esses princípios, relatando alertas e/ou informações que podem ser relevantes para o usuário. Além disso, a ferramenta propõe o uso de atributos HTML customizados para melhorar a qualidade da análise feita. A seguir será explicado como a extensão realiza essa inspeção e como usar os atributos propostos:
+O UX-Inspector é uma extensão do Google Chrome para fazer uma inspeção automática no código HTML de uma página Web. A inspeção é feita principalmente com base nos princípios de usabilidade de Nielsen, de forma que o relatório gerado é dividido de acordo com esses princípios, relatando alertas e/ou informações que podem ser relevantes para o usuário. Além disso, a ferramenta propõe o uso de atributos HTML customizados para melhorar a qualidade da análise feita. Os atributos propostos são:
+
+![Atributos HTML propostos](https://user-images.githubusercontent.com/17559048/46809708-7b4ecf00-cd45-11e8-95c7-a2668a93f0b5.png)
+
+A seguir será explicado como a extensão realiza essa inspeção e como usar os atributos propostos:
 
 ## Funcionalidades
 O UX-Inspector analisa cada funcionalidade da página buscando pelo atributo `uxi-func`, de forma que todo o código dentro dos elementos com o atributo é inspecionado. Logo, a extensão espera que cada funcionalidade da página esteja envelopada por um elemento com o atributo HTML em questão.
